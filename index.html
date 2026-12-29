@@ -515,7 +515,7 @@
 
     function generateFlowchart() {
       const q = document.getElementById('genome-query-input').value.trim().toUpperCase();
-      const match = FLOW_EXAMPLES.find(ex => q.includes(ex.code) || ex.code.includes(q) && q.length >= 4);
+      const match = FLOW_EXAMPLES.find(ex => q.includes(ex.code.toUpperCase()) || (ex.code.toUpperCase().includes(q) && q.length >= 4));
       const popup = document.getElementById('flowchart-popup');
       const fb = document.getElementById('query-feedback');
 
