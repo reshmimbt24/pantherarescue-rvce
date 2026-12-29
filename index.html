@@ -105,13 +105,13 @@
     <section id="part-a" class="scroll-mt-24 space-y-4">
       <div class="border-b border-slate-800 pb-2">
         <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Section 01 • Steps 1–4</span>
-        <h2 class="text-2xl font-extrabold text-white">Part A: Tiger Conservation Genomics (SRR12345678)</h2>
+        <h2 class="text-2xl font-extrabold text-white">Part A: Tiger Conservation Genomics (Bengal Tiger)</h2>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-5 space-y-2.5 text-xs">
           <div class="bg-cardbg border border-slate-700 rounded-xl p-3.5">
             <div class="font-bold text-amber-300">Step 1 • Raw Data Retrieval (NCBI SRA Toolkit)</div>
-            <p class="text-slate-300 mt-1">Downloaded <code class="text-cyan-300">SRR12345678</code> (2.4 GB) via <code class="text-slate-200">prefetch.exe</code> and split with <code class="text-slate-200">fasterq-dump.exe</code> into paired FASTQ files (14,852,104 spots; 29,704,208 reads).</p>
+            <p class="text-slate-300 mt-1">Downloaded <code class="text-cyan-300">Bengal Tiger</code> (2.4 GB) via <code class="text-slate-200">prefetch.exe</code> and split with <code class="text-slate-200">fasterq-dump.exe</code> into paired FASTQ files (14,852,104 spots; 29,704,208 reads).</p>
           </div>
           <div class="bg-cardbg border border-slate-700 rounded-xl p-3.5">
             <div class="font-bold text-emerald-300">Step 2 • Quality Control &amp; Trimming (FastQC + Trimmomatic 0.39)</div>
@@ -259,7 +259,7 @@
           </div>
           <div id="comparison-bars" class="space-y-3 text-xs font-mono"></div>
           <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400">
-            <strong class="text-white">Data Note:</strong> <span class="text-amber-300">T1 (SRR12345678)</span> uses exact values from your RVCE Report &amp; IEEE Paper. <span class="text-cyan-300">T2–T5</span> are comparative conservation scenarios.
+            <strong class="text-white">Data Note:</strong> <span class="text-amber-300">T1 (Bengal Tiger)</span> uses exact values from your RVCE Report &amp; IEEE Paper. <span class="text-cyan-300">T2–T5</span> are comparative conservation scenarios.
           </div>
         </div>
       </div>
@@ -282,7 +282,7 @@
       <div class="bg-cardbg border border-amber-500/40 rounded-2xl p-5 space-y-3">
         <label for="genome-query-input" class="block text-xs font-bold uppercase tracking-wider text-amber-300">Paste Tiger Genome Query (Accession or FASTA Snippet)</label>
         <div class="flex flex-col sm:flex-row gap-3">
-          <input id="genome-query-input" type="text" placeholder="Paste one of the 3 examples e.g. SRR12345678 | TIGER_RAN_02 | TIGER_KP_03"
+          <input id="genome-query-input" type="text" placeholder="Paste one of the 3 examples e.g. Bengal Tiger | TIGER_RAN_02 | TIGER_KP_03"
                  class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm font-mono text-white focus:outline-none focus:border-amber-500" />
           <button onclick="generateFlowchart()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20 shrink-0">
             Generate Flowchart →
@@ -360,8 +360,8 @@
     }
 
     const TIGERS = [
-      { id: 'T1', short: 'SRR12345678', sub: 'Report Sample', badge: 'Baseline • Negative', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-        title: 'T1: SRR12345678 — Primary Study Sample (Exact Report Data)', pop: 'Wild Tiger (Panthera tigris)',
+      { id: 'T1', short: 'Bengal Tiger', sub: 'Report Sample', badge: 'Baseline • Negative', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        title: 'T1: Bengal Tiger — Primary Study Sample (Exact Report Data)', pop: 'Wild Tiger (Panthera tigris)',
         ret: '93.95%', snps: '142,850', segs: 342, mb: 218.45, froh: 0.089,
         how: 'Downloaded 2.4 GB SRA run via prefetch/fasterq-dump → FastQC + Trimmomatic (93.95% pairs kept) → BWA-MEM + SAMtools (12.1 GB BAM) + BCFtools (142,850 SNPs) → PLINK --homozyg (342 ROH, F_ROH = 0.089) → SWISS-MODEL CDV H (7KMS.1.A, GMQE 0.74) → AutoDock Vina docking.',
         disease: 'No active CDV infection reported in baseline genomic run. CDV Hemagglutinin (AF378738.1 / Q03411) modeled in parallel for outbreak preparedness.',
@@ -441,13 +441,13 @@
     // =========================================================================
     const FLOW_EXAMPLES = [
       {
-        code: 'SRR12345678',
+        code: 'Bengal Tiger',
         label: 'Example 1 • Report Sample',
-        snippet: '>SRR12345678 Panthera tigris WGS paired-end (2.4 GB)',
+        snippet: '>Bengal Tiger Panthera tigris WGS paired-end (2.4 GB)',
         color: 'border-amber-500/50',
         badge: 'EXACT REPORT DATA',
         steps: [
-          { stage: '1. Input & Retrieval', did: 'Downloaded SRR12345678 (2.4 GB) via prefetch.exe & fasterq-dump.exe', got: '14,852,104 spots (29,704,208 paired reads)' },
+          { stage: '1. Input & Retrieval', did: 'Downloaded Bengal Tiger (2.4 GB) via prefetch.exe & fasterq-dump.exe', got: '14,852,104 spots (29,704,208 paired reads)' },
           { stage: '2. QC & Trimming', did: 'FastQC + Trimmomatic 0.39 (LEADING:3, SLIDINGWINDOW:4:15, MINLEN:50)', got: '13,954,201 pairs survived (93.95%)' },
           { stage: '3. Align & SNP Calling', did: 'BWA-MEM (8 threads) + SAMtools sort + BCFtools mpileup', got: '12.1 GB sorted BAM • 142,850 variants (VCF)' },
           { stage: '4. ROH & Inbreeding', did: 'PLINK v1.9 --homozyg (50-SNP window, ≥500 kb)', got: '342 ROH • 218.45 Mb • F_ROH = 0.089 (8.9%)' },
@@ -521,7 +521,7 @@
 
       if (!match) {
         popup.classList.add('hidden');
-        fb.innerHTML = `<span class="text-rose-400">⚠ Query not recognized. Please copy one of the 3 examples: <code>SRR12345678</code>, <code>TIGER_RAN_02</code>, or <code>TIGER_KP_03</code>.</span>`;
+        fb.innerHTML = `<span class="text-rose-400">⚠ Query not recognized. Please copy one of the 3 examples: <code>Bengal Tiger</code>, <code>TIGER_RAN_02</code>, or <code>TIGER_KP_03</code>.</span>`;
         return;
       }
 
