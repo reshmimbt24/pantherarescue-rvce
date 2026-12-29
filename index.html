@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PantheraRescue RVCE | Tiger Conservation Genomics & CDV Drug Repurposing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { slatebg: '#0f172a', cardbg: '#1e293b' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0f172a; color: #f1f5f9; }
+    .subtle-grid {
+      background-image: radial-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .nav-active { background: rgba(245, 158, 11, 0.16); border-color: #f59e0b; color: #fbbf24; }
+    .tiger-card-active { border-color: #f59e0b !important; background: rgba(245, 158, 11, 0.12) !important; transform: translateY(-2px); }
+    .bar-fill { transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .flow-pop { animation: popIn 0.35s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen subtle-grid flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-xl">🐯</div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">RV College of Engineering • Dept. of Biotechnology</span>
+            <span class="text-[10px] font-mono text-emerald-400">● ACY 2026–27 PBL</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight">PantheraRescue: Tiger Genomics &amp; CDV Drug Repurposing</h1>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+        <a href="#part-a" onclick="setNav(this)" class="nav-link nav-active shrink-0 px-3 py-1.5 rounded-xl border border-slate-700 text-xs font-semibold transition">1. Part A</a>
+        <a href="#part-b" onclick="setNav(this)" class="nav-link shrink-0 px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 hover:text-white text-xs font-semibold transition">2. Part B</a>
+        <a href="#docking" onclick="setNav(this)" class="nav-link shrink-0 px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 hover:text-white text-xs font-semibold transition">3. Docking Lab</a>
+        <a href="#tiger-explorer" onclick="setNav(this)" class="nav-link shrink-0 px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 hover:text-white text-xs font-semibold transition">4. Tiger Genome (5)</a>
+        <a href="#query-flowchart" onclick="setNav(this)" class="nav-link shrink-0 px-3 py-1.5 rounded-xl border border-amber-500/50 bg-amber-500/10 text-amber-300 hover:text-white text-xs font-semibold transition">5. Query Flowchart ✨</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 space-y-12 flex-1">
+
+    <!-- HERO SUMMARY -->
+    <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800/90 to-slate-900 border border-slate-700/80 p-6 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="inline-flex items-center gap-2 text-xs font-mono text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full">
+            <span>Rajarajeshwari V (1RV24BT047) &amp; Reshmi M (1RV24BT048) • Guide: Dr. S. Narendra Kumar</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            Structural Bioinformatics Pipeline for Tiger Conservation Genomics &amp; Drug Repurposing Against CDV Hemagglutinin
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            A 13-step, Windows &amp; Python bioinformatics workflow uniting <strong class="text-amber-300">Part A (whole-genome inbreeding via Runs of Homozygosity)</strong> and <strong class="text-cyan-300">Part B (homology modeling, pocket discovery, ADME filtering &amp; AutoDock Vina docking of Ribavirin against CDV Hemagglutinin)</strong>. All findings are computational predictions designed to guide laboratory validation.
+          </p>
+        </div>
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Read Pairs Retained</div>
+            <div class="text-xl font-extrabold font-mono text-emerald-400">93.95%</div>
+            <div class="text-[10px] text-slate-400">13.95M / 14.85M pairs</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Estimated F<sub>ROH</sub></div>
+            <div class="text-xl font-extrabold font-mono text-amber-400">0.089</div>
+            <div class="text-[10px] text-slate-400">342 ROH • 218.45 Mb</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Top Docking Affinity</div>
+            <div class="text-xl font-extrabold font-mono text-cyan-400">−8.7</div>
+            <div class="text-[10px] text-slate-400">kcal/mol (Ribavirin)</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Pocket 1 Drug Score</div>
+            <div class="text-xl font-extrabold font-mono text-emerald-400">0.884</div>
+            <div class="text-[10px] text-slate-400">fpocket • 1,648.3 Å³</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. PART A -->
+    <section id="part-a" class="scroll-mt-24 space-y-4">
+      <div class="border-b border-slate-800 pb-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Section 01 • Steps 1–4</span>
+        <h2 class="text-2xl font-extrabold text-white">Part A: Tiger Conservation Genomics (SRR12345678)</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 space-y-2.5 text-xs">
+          <div class="bg-cardbg border border-slate-700 rounded-xl p-3.5">
+            <div class="font-bold text-amber-300">Step 1 • Raw Data Retrieval (NCBI SRA Toolkit)</div>
+            <p class="text-slate-300 mt-1">Downloaded <code class="text-cyan-300">SRR12345678</code> (2.4 GB) via <code class="text-slate-200">prefetch.exe</code> and split with <code class="text-slate-200">fasterq-dump.exe</code> into paired FASTQ files (14,852,104 spots; 29,704,208 reads).</p>
+          </div>
+          <div class="bg-cardbg border border-slate-700 rounded-xl p-3.5">
+            <div class="font-bold text-emerald-300">Step 2 • Quality Control &amp; Trimming (FastQC + Trimmomatic 0.39)</div>
+            <p class="text-slate-300 mt-1">Applied <code class="text-slate-200">LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:50</code>. Retained <strong>13,954,201 paired reads (93.95%)</strong> and 624,108 forward-only reads (4.20%).</p>
+          </div>
+          <div class="bg-cardbg border border-slate-700 rounded-xl p-3.5">
+            <div class="font-bold text-cyan-300">Step 3 • Alignment &amp; SNP Calling (BWA-MEM + SAMtools + BCFtools)</div>
+            <p class="text-slate-300 mt-1">Indexed <em>Panthera tigris</em> reference (12.35 sec), mapped with 8 threads to produce a <strong>12.1 GB sorted BAM</strong>, and called <strong>142,850 variants</strong> (<code class="text-slate-200">tiger_snps.vcf.gz</code>, 18.4 MB).</p>
+          </div>
+          <div class="bg-cardbg border border-slate-700 rounded-xl p-3.5">
+            <div class="font-bold text-rose-300">Step 4 • Runs of Homozygosity (PLINK v1.9 --homozyg)</div>
+            <p class="text-slate-300 mt-1">Parameters: 50-SNP window, ≥100 SNPs, ≥500 kb. Detected <strong>342 ROH segments</strong> covering <strong>218.45 Mb</strong>, yielding <strong>F<sub>ROH</sub> = 0.089</strong> (8.9% of genome homozygous by descent).</p>
+          </div>
+        </div>
+        <div class="lg:col-span-7 bg-cardbg border border-slate-700 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-white">Read Retention &amp; Chromosome-Level ROH Summary</h3>
+            <p class="text-xs text-slate-400">Visualizing Part A quality filtering and inbreeding burden across <em>Panthera tigris</em></p>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-slate-300">Both Read Pairs Surviving (Trimmomatic)</span><span class="font-mono text-emerald-400 font-bold">93.95% (13,954,201)</span></div>
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width:93.95%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-slate-300">Forward-Only Surviving</span><span class="font-mono text-amber-400 font-bold">4.20% (624,108)</span></div>
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:4.2%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-slate-300">Dropped (Low Quality / &lt;50 bp)</span><span class="font-mono text-rose-400 font-bold">1.85% (~273,795)</span></div>
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-rose-500 rounded-full" style="width:1.85%"></div></div>
+            </div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+            <div class="flex justify-between text-[11px] font-mono text-slate-400 mb-2">
+              <span>Illustrative ROH Distribution Across Chromosomes (Chr 1–18)</span>
+              <span class="text-amber-400">Total: 218.45 Mb (N = 342)</span>
+            </div>
+            <canvas id="roh-canvas" class="w-full h-40 block"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PART B -->
+    <section id="part-b" class="scroll-mt-24 space-y-4">
+      <div class="border-b border-slate-800 pb-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Section 02 • Steps 5–9</span>
+        <h2 class="text-2xl font-extrabold text-white">Part B: CDV Hemagglutinin Target, Validation &amp; Binding Pockets</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="bg-cardbg border border-slate-700 rounded-2xl p-4 space-y-2.5 text-xs">
+          <h3 class="text-sm font-bold text-white">Sequence &amp; BLASTp Conservation</h3>
+          <p class="text-slate-300">CDV H (<code class="text-cyan-300">AF378738.1</code> / <code class="text-cyan-300">Q03411</code>) attaches to tiger <strong>SLAMF1/CD150</strong> (Gene ID: <code class="text-amber-300">102951480</code>). Clustal Omega aligned 4 sequences (607 positions).</p>
+          <div class="bg-slate-950 rounded-xl p-2.5 border border-slate-800 space-y-1.5 font-mono text-[11px]">
+            <div class="flex justify-between"><span class="text-slate-300">AF378738.1 (Tiger CDV)</span><span class="text-emerald-400">98.7% Id • E=0.0</span></div>
+            <div class="flex justify-between"><span class="text-slate-300">NP_047204.1 (Ref CDV)</span><span class="text-emerald-400">98.2% Id • E=0.0</span></div>
+            <div class="flex justify-between"><span class="text-slate-300">XP_007085421 (Tiger SLAM)</span><span class="text-amber-300">42.1% Id • 2e-84</span></div>
+          </div>
+          <p class="text-slate-400">High strain conservation (98.7%) confirms the H protein is a stable antiviral target.</p>
+        </div>
+        <div class="bg-cardbg border border-slate-700 rounded-2xl p-4 space-y-2.5 text-xs">
+          <h3 class="text-sm font-bold text-white">SWISS-MODEL &amp; PROCHECK Validation</h3>
+          <p class="text-slate-300">Template <code class="text-cyan-300">7KMS.1.A</code> (Measles H, 36.4% identity) modeled extracellular residues <strong>59–607</strong>.</p>
+          <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+            <div class="bg-slate-950 p-2 rounded-lg border border-slate-800"><span class="text-slate-400 block">GMQE</span><strong class="text-white text-sm">0.74</strong></div>
+            <div class="bg-slate-950 p-2 rounded-lg border border-slate-800"><span class="text-slate-400 block">QMEANDisCo</span><strong class="text-white text-sm">0.72 ± 0.05</strong></div>
+            <div class="bg-slate-950 p-2 rounded-lg border border-slate-800"><span class="text-slate-400 block">Most Favoured</span><strong class="text-emerald-400 text-sm">89.5% (428)</strong></div>
+            <div class="bg-slate-950 p-2 rounded-lg border border-slate-800"><span class="text-slate-400 block">VERIFY3D / ERRAT</span><strong class="text-emerald-400 text-sm">94.2% / 89.6</strong></div>
+          </div>
+          <p class="text-slate-400">Overall G-factor: <strong>−0.12</strong>; only 2 disallowed residues (0.4%). Accepted for docking.</p>
+        </div>
+        <div class="bg-cardbg border border-slate-700 rounded-2xl p-4 space-y-2.5 text-xs">
+          <h3 class="text-sm font-bold text-white">CASTp 3.0 &amp; fpocket Cavities</h3>
+          <p class="text-slate-300"><strong>Pocket 1</strong> is the primary SLAM interface cavity (fpocket drug score: <strong class="text-emerald-400">0.884</strong> out of 12 pockets).</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left font-mono text-[11px] bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+              <thead class="bg-slate-900 text-slate-400"><tr><th class="p-2">Pocket</th><th class="p-2">Area (SA)</th><th class="p-2">Vol (SA)</th><th class="p-2">Mouth</th></tr></thead>
+              <tbody class="divide-y divide-slate-800">
+                <tr class="text-emerald-300 font-bold"><td class="p-2">Pocket 1</td><td class="p-2">1142.6 Å²</td><td class="p-2">1648.3 Å³</td><td class="p-2">246.8 Å²</td></tr>
+                <tr class="text-slate-300"><td class="p-2">Pocket 2</td><td class="p-2">384.2 Å²</td><td class="p-2">422.1 Å³</td><td class="p-2">92.4 Å²</td></tr>
+                <tr class="text-slate-300"><td class="p-2">Pocket 3</td><td class="p-2">188.1 Å²</td><td class="p-2">164.5 Å³</td><td class="p-2">42.1 Å²</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-slate-400">Key lining residues: <code class="text-amber-300">TYR-526, ASP-529, ARG-547, LEU-562, ILE-565, PHE-582</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DOCKING LAB -->
+    <section id="docking" class="scroll-mt-24 space-y-4">
+      <div class="border-b border-slate-800 pb-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Section 03 • Steps 10–13</span>
+        <h2 class="text-2xl font-extrabold text-white">Drug Repurposing: SwissADME &amp; AutoDock Vina Results</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-cardbg border border-slate-700 rounded-2xl p-5 space-y-4">
+          <div class="flex gap-2">
+            <button onclick="selectCompound('ribavirin')" id="btn-ribavirin" class="flex-1 py-2 rounded-xl border border-emerald-500 bg-emerald-500/15 text-emerald-300 text-xs font-bold transition">Ribavirin (Lead)</button>
+            <button onclick="selectCompound('favipiravir')" id="btn-favipiravir" class="flex-1 py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-xs font-bold transition">Favipiravir (SDF)</button>
+            <button onclick="selectCompound('remdesivir')" id="btn-remdesivir" class="flex-1 py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-xs font-bold transition">Remdesivir (SDF)</button>
+          </div>
+          <div id="compound-info-box" class="text-xs space-y-2.5 text-slate-300"></div>
+        </div>
+        <div class="lg:col-span-7 bg-cardbg border border-slate-700 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white">AutoDock Vina v1.2.0 Ranked Poses (Ribavirin)</h3>
+              <p class="text-xs text-slate-400">Grid Center: (10.0, −4.2, 18.5) • Box Size: 22 × 22 × 22 Å • LE ≈ 0.51 kcal/mol/heavy atom</p>
+            </div>
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Best: −8.7 kcal/mol</span>
+          </div>
+          <div class="space-y-2 text-xs font-mono">
+            <div class="flex items-center gap-3"><span class="w-16 text-emerald-300 font-bold">Mode 1</span><div class="flex-1 h-4 bg-slate-900 rounded overflow-hidden"><div class="h-full bg-emerald-500" style="width:96%"></div></div><span class="w-24 text-right text-white">−8.7 kcal/mol</span></div>
+            <div class="flex items-center gap-3"><span class="w-16 text-slate-300">Mode 2</span><div class="flex-1 h-4 bg-slate-900 rounded overflow-hidden"><div class="h-full bg-cyan-500" style="width:91%"></div></div><span class="w-24 text-right text-slate-300">−8.4 kcal/mol</span></div>
+            <div class="flex items-center gap-3"><span class="w-16 text-slate-300">Mode 3</span><div class="flex-1 h-4 bg-slate-900 rounded overflow-hidden"><div class="h-full bg-cyan-500/80" style="width:86%"></div></div><span class="w-24 text-right text-slate-300">−8.1 kcal/mol</span></div>
+            <div class="flex items-center gap-3"><span class="w-16 text-slate-400">Mode 4</span><div class="flex-1 h-4 bg-slate-900 rounded overflow-hidden"><div class="h-full bg-slate-500" style="width:80%"></div></div><span class="w-24 text-right text-slate-400">−7.8 kcal/mol</span></div>
+            <div class="flex items-center gap-3"><span class="w-16 text-slate-400">Mode 5</span><div class="flex-1 h-4 bg-slate-900 rounded overflow-hidden"><div class="h-full bg-slate-600" style="width:74%"></div></div><span class="w-24 text-right text-slate-400">−7.5 kcal/mol</span></div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300">
+            <strong class="text-emerald-300">PyMOL Top Pose Hydrogen Bonds (Mode 1):</strong>
+            <span class="font-mono text-white">ASP529 (2.8 Å)</span> •
+            <span class="font-mono text-white">ARG547 (3.1 Å)</span> •
+            <span class="font-mono text-white">TYR526 (3.0 Å, O3′ hydroxyl)</span>
+            <br/><span class="text-slate-400">Hydrophobic pocket contacts: PHE582 and LEU562.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE TIGER GENOME (5) -->
+    <section id="tiger-explorer" class="scroll-mt-24 space-y-5">
+      <div class="border-b border-slate-800 pb-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Section 04 • Interactive Prototype</span>
+        <h2 class="text-2xl font-extrabold text-white">Interactive Tiger Genome Entry: Touch an Example to Inspect</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="tiger-buttons-grid"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div id="tiger-detail-panel" class="lg:col-span-7 bg-cardbg border border-amber-500/40 rounded-2xl p-5 space-y-4"></div>
+        <div class="lg:col-span-5 bg-cardbg border border-slate-700 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-white">Conservation &amp; Inbreeding Comparison</h3>
+            <p class="text-xs text-slate-400">Comparing selected tiger's F<sub>ROH</sub> inbreeding coefficient against all 5 entries</p>
+          </div>
+          <div id="comparison-bars" class="space-y-3 text-xs font-mono"></div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400">
+            <strong class="text-white">Data Note:</strong> <span class="text-amber-300">T1 (SRR12345678)</span> uses exact values from your RVCE Report &amp; IEEE Paper. <span class="text-cyan-300">T2–T5</span> are comparative conservation scenarios.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- 5. SLIDE 5: COPY GENOME INTO QUERY → LIVE FLOWCHART POP-UP      -->
+    <!-- =============================================================== -->
+    <section id="query-flowchart" class="scroll-mt-24 space-y-5">
+      <div class="border-b border-amber-500/40 pb-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Section 05 • Interactive Query-to-Flowchart</span>
+        <h2 class="text-2xl font-extrabold text-white">Copy Any of the 3 Genome Examples Into Query → Flowchart Pops Up</h2>
+        <p class="text-xs text-slate-400 mt-1">Click <strong>Copy &amp; Load</strong> on any of the 3 tiger genome examples below (or paste its accession/snippet into the query box) and click <strong>Generate Flowchart</strong> to see <em>what we did first</em> and <em>what result we got</em>.</p>
+      </div>
+
+      <!-- 3 Copyable Genome Examples -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="copy-examples-grid"></div>
+
+      <!-- Query Input Bar -->
+      <div class="bg-cardbg border border-amber-500/40 rounded-2xl p-5 space-y-3">
+        <label for="genome-query-input" class="block text-xs font-bold uppercase tracking-wider text-amber-300">Paste Tiger Genome Query (Accession or FASTA Snippet)</label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="genome-query-input" type="text" placeholder="Paste one of the 3 examples e.g. SRR12345678 | TIGER_RAN_02 | TIGER_KP_03"
+                 class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm font-mono text-white focus:outline-none focus:border-amber-500" />
+          <button onclick="generateFlowchart()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20 shrink-0">
+            Generate Flowchart →
+          </button>
+        </div>
+        <div id="query-feedback" class="text-xs text-slate-400 font-mono"></div>
+      </div>
+
+      <!-- Pop-up Dynamic Flowchart Container -->
+      <div id="flowchart-popup" class="hidden rounded-2xl bg-slate-950/95 border-2 border-emerald-500/50 p-5 sm:p-6 space-y-4 shadow-2xl"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950/90 py-4 px-4 text-center text-xs text-slate-400">
+    PantheraRescue Prototype • Rajarajeshwari V (1RV24BT047) &amp; Reshmi M (1RV24BT048) • RV College of Engineering, Bengaluru (ACY 2026–27)
+  </footer>
+
+  <script>
+    function setNav(el) {
+      document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('nav-active'));
+      el.classList.add('nav-active');
+    }
+
+    function drawRohChart() {
+      const canvas = document.getElementById('roh-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(320, rect.width * dpr);
+      canvas.height = Math.max(150, rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const w = rect.width, h = rect.height;
+      ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, w, h);
+      const vals = [22.4, 15.8, 14.2, 16.5, 13.1, 11.4, 12.9, 10.2, 14.8, 9.6, 11.2, 10.5, 13.4, 8.9, 10.1, 7.6, 8.4, 7.4];
+      const maxVal = 25, padL = 24, padB = 22, padT = 10, padR = 10;
+      const plotW = w - padL - padR, plotH = h - padT - padB, bw = plotW / vals.length;
+      vals.forEach((v, i) => {
+        const bh = (v / maxVal) * plotH, x = padL + i * bw + 3, y = padT + plotH - bh;
+        ctx.fillStyle = i % 2 === 0 ? '#38bdf8' : '#0ea5e9';
+        ctx.fillRect(x, y, bw - 6, bh);
+        ctx.fillStyle = '#64748b'; ctx.font = '9px JetBrains Mono'; ctx.textAlign = 'center';
+        ctx.fillText('C' + (i + 1), x + (bw - 6) / 2, h - 7);
+      });
+    }
+
+    const COMPOUNDS = {
+      ribavirin: `
+        <div class="flex justify-between items-center"><strong class="text-emerald-300 text-sm">Ribavirin (PubChem CID 37542)</strong><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">DB00811 • Docked</span></div>
+        <p>Formula: <code>C8H12N4O5</code> • MW: <strong>244.20 g/mol</strong> • Heavy Atoms: <strong>17</strong> • Rotatable Bonds: <strong>3</strong></p>
+        <div class="grid grid-cols-2 gap-2 font-mono text-[11px] bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <div>GI Absorption: <span class="text-emerald-400">High</span></div><div>BBB Permeant: <span class="text-emerald-400">Yes (moderate)</span></div>
+          <div>Lipinski: <span class="text-emerald-400">0 violations</span></div><div>Veber: <span class="text-emerald-400">Yes</span></div>
+          <div>TPSA: <span class="text-white">135.25 Å²</span></div><div>Bioavailability: <span class="text-white">0.55</span></div>
+        </div>
+        <p class="text-slate-400">Inhibits viral RNA polymerase &amp; capping enzymes; predicted BBB permeation is advantageous for neurological CDV.</p>`,
+      favipiravir: `
+        <div class="flex justify-between items-center"><strong class="text-amber-300 text-sm">Favipiravir (Prepared SDF)</strong><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">In Pipeline Queue</span></div>
+        <p>Saved as <code>favipiravir.sdf</code> (8 KB) in the project <code>compounds/</code> folder alongside <code>ribavirin.sdf</code> and <code>compounds_list.csv</code>.</p>
+        <p class="text-slate-400">Listed for comparative molecular docking and molecular dynamics (MD) simulations.</p>`,
+      remdesivir: `
+        <div class="flex justify-between items-center"><strong class="text-cyan-300 text-sm">Remdesivir (Prepared SDF)</strong><span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">In Pipeline Queue</span></div>
+        <p>Saved as <code>remdesivir.sdf</code> (24 KB) in the project <code>compounds/</code> folder as part of the approved antiviral ligand panel.</p>
+        <p class="text-slate-400">Queued for extended multi-ligand docking comparisons and laboratory validation.</p>`
+    };
+
+    function selectCompound(key) {
+      ['ribavirin', 'favipiravir', 'remdesivir'].forEach(k => {
+        document.getElementById('btn-' + k).className = k === key
+          ? 'flex-1 py-2 rounded-xl border border-emerald-500 bg-emerald-500/15 text-emerald-300 text-xs font-bold transition'
+          : 'flex-1 py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-xs font-bold transition';
+      });
+      document.getElementById('compound-info-box').innerHTML = COMPOUNDS[key];
+    }
+
+    const TIGERS = [
+      { id: 'T1', short: 'SRR12345678', sub: 'Report Sample', badge: 'Baseline • Negative', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        title: 'T1: SRR12345678 — Primary Study Sample (Exact Report Data)', pop: 'Wild Tiger (Panthera tigris)',
+        ret: '93.95%', snps: '142,850', segs: 342, mb: 218.45, froh: 0.089,
+        how: 'Downloaded 2.4 GB SRA run via prefetch/fasterq-dump → FastQC + Trimmomatic (93.95% pairs kept) → BWA-MEM + SAMtools (12.1 GB BAM) + BCFtools (142,850 SNPs) → PLINK --homozyg (342 ROH, F_ROH = 0.089) → SWISS-MODEL CDV H (7KMS.1.A, GMQE 0.74) → AutoDock Vina docking.',
+        disease: 'No active CDV infection reported in baseline genomic run. CDV Hemagglutinin (AF378738.1 / Q03411) modeled in parallel for outbreak preparedness.',
+        drug: 'Ribavirin (CID 37542, DB00811) — Top pose −8.7 kcal/mol in Pocket 1 (H-bonds: ASP529 2.8 Å, ARG547 3.1 Å, TYR526 3.0 Å).',
+        cons: 'F_ROH = 0.089 indicates noticeable homozygosity. Extend sampling to more individuals from the same reserve.' },
+      { id: 'T2', short: 'Ranthambore', sub: 'High Inbreeding', badge: 'CDV POSITIVE', badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+        title: 'T2: Ranthambore Isolated Reserve (Comparative Scenario)', pop: 'Fragmented Reserve Isolate',
+        ret: '92.80%', snps: '118,400', segs: 612, mb: 540.20, froh: 0.220,
+        how: 'Ran full 13-step pipeline: lower heterozygosity detected by BCFtools; PLINK --homozyg flagged 612 long ROH segments totaling 540.20 Mb; verified conserved CDV H Pocket 1 residues.',
+        disease: 'CDV POSITIVE (High Risk). Elevated inbreeding reduces immune gene diversity, increasing vulnerability to viral attachment via SLAMF1/CD150.',
+        drug: 'Ribavirin (−8.7 kcal/mol, BBB permeant) prioritized for veterinary lab validation; Favipiravir & Remdesivir queued as backup SDFs.',
+        cons: 'URGENT genetic rescue: translocate unrelated breeders from connected corridors + establish strict domestic dog vaccination ring.' },
+      { id: 'T3', short: 'Kanha-Pench', sub: 'Healthy Corridor', badge: 'CDV NEGATIVE', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        title: 'T3: Kanha-Pench Connected Corridor (Comparative Scenario)', pop: 'Connected Central Indian Corridor',
+        ret: '95.10%', snps: '186,250', segs: 148, mb: 88.30, froh: 0.036,
+        how: 'Trimmomatic kept 95.10% pairs; BWA-MEM + BCFtools called 186,250 variants; PLINK found only 148 short ROH segments (F_ROH = 0.036), confirming healthy gene flow.',
+        disease: 'CDV NEGATIVE (Resilient). High genetic diversity supports strong immune recognition against viral spillover.',
+        drug: 'No immediate treatment needed. Keep Ribavirin (DB00811) in preventive conservation readiness dossier.',
+        cons: 'Protect forest corridors and designate population as a prime genetic donor source for isolated reserves.' },
+      { id: 'T4', short: 'Amur Border', sub: 'Neuro-CDV Risk', badge: 'CDV SUSPECTED', badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+        title: 'T4: Amur Forest-Edge Tiger (Comparative Scenario)', pop: 'Forest-Edge Wild Tiger',
+        ret: '93.12%', snps: '131,900', segs: 425, mb: 348.75, froh: 0.142,
+        how: 'Part A flagged elevated F_ROH (0.142). Part B BLASTp confirmed 98.7% identity between wild tiger CDV H and AF378738.1, verifying Pocket 1 target stability.',
+        disease: 'CDV SUSPECTED (Neurological Stage). Border dog contact elevates risk of CNS invasion.',
+        drug: 'Ribavirin (−8.7 kcal/mol, moderate BBB permeation per SwissADME). Monitor closely for felid anemia risk.',
+        cons: 'Emergency isolation, supportive care, border dog vaccination buffer, and cell-culture testing of BBB-permeable leads.' },
+      { id: 'T5', short: 'Sanctuary', sub: 'Early Recovery', badge: 'CDV EARLY STAGE', badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+        title: 'T5: Captive Rescue Sanctuary Tiger (Comparative Scenario)', pop: 'Captive / Sanctuary Individual',
+        ret: '94.40%', snps: '129,600', segs: 390, mb: 269.10, froh: 0.110,
+        how: 'Completed all 13 steps: validated SWISS-MODEL (PROCHECK 89.5% most favoured), mapped Pocket 1 (fpocket score 0.884), and screened Ribavirin + backup SDFs.',
+        disease: 'CDV POSITIVE (Early Stage). Conserved Pocket 1 makes it a strong candidate for antiviral inhibition studies.',
+        drug: 'Ribavirin (primary hit, LE ≈ 0.51 kcal/mol/heavy atom) paired with queued Favipiravir & Remdesivir comparative docking.',
+        cons: 'Use studbook genomics to avoid mating closely related individuals (keep offspring F_ROH below 0.10).' }
+    ];
+
+    function selectTiger(idx) {
+      const t = TIGERS[idx];
+      document.querySelectorAll('.tiger-btn').forEach((b, i) => b.classList.toggle('tiger-card-active', i === idx));
+      document.getElementById('tiger-detail-panel').innerHTML = `
+        <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-700 pb-3">
+          <div><h3 class="text-lg font-extrabold text-white">${t.title}</h3><p class="text-xs text-slate-400">Population: ${t.pop}</p></div>
+          <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full border ${t.badgeClass}">${t.badge}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-mono text-xs">
+          <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">Retained</span><strong class="text-emerald-400">${t.ret}</strong></div>
+          <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">Variants</span><strong class="text-white">${t.snps}</strong></div>
+          <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">ROH Segs</span><strong class="text-white">${t.segs}</strong></div>
+          <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">ROH Mb</span><strong class="text-cyan-300">${t.mb}</strong></div>
+          <div class="bg-slate-950 p-2 rounded-xl border border-amber-500/40"><span class="text-[10px] text-slate-400 block">F<sub>ROH</sub></span><strong class="text-amber-400">${t.froh}</strong></div>
+        </div>
+        <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+          <p><strong class="text-amber-300">🔬 How &amp; What We Did:</strong> ${t.how}</p>
+          <p><strong class="text-rose-300">🦠 Disease Status:</strong> ${t.disease}</p>
+          <p><strong class="text-emerald-300">💊 Drug Repurposing Match:</strong> ${t.drug}</p>
+          <p><strong class="text-cyan-300">🌿 Conservation &amp; Inbreeding Action:</strong> ${t.cons}</p>
+        </div>`;
+      document.getElementById('comparison-bars').innerHTML = TIGERS.map((item, i) => {
+        const pct = Math.min(100, (item.froh / 0.25) * 100);
+        const color = i === idx ? 'bg-amber-400' : (i === 0 ? 'bg-emerald-500' : 'bg-slate-600');
+        const labelCls = i === idx ? 'text-amber-300 font-bold' : 'text-slate-300';
+        return `<div class="cursor-pointer" onclick="selectTiger(${i})"><div class="flex justify-between mb-1"><span class="${labelCls}">${item.id}: ${item.short}</span><span class="${labelCls}">F_ROH = ${item.froh.toFixed(3)} (${item.mb} Mb)</span></div><div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800"><div class="h-full ${color} bar-fill rounded-full" style="width:${pct}%"></div></div></div>`;
+      }).join('');
+    }
+
+    function initTigers() {
+      document.getElementById('tiger-buttons-grid').innerHTML = TIGERS.map((t, i) => `
+        <button onclick="selectTiger(${i})" class="tiger-btn bg-cardbg border border-slate-700 rounded-xl p-3 text-left hover:border-amber-500/60 transition">
+          <div class="flex justify-between items-center"><span class="font-mono font-extrabold text-amber-400 text-xs">${t.id}</span><span class="text-[10px] font-mono text-slate-400">F=${t.froh}</span></div>
+          <div class="font-bold text-white text-sm mt-1">${t.short}</div>
+          <div class="text-[11px] text-slate-400">${t.sub}</div>
+        </button>`).join('');
+      selectTiger(0);
+    }
+
+    // =========================================================================
+    // SECTION 5: 3 COPYABLE GENOME EXAMPLES & QUERY-TO-FLOWCHART POP-UP
+    // =========================================================================
+    const FLOW_EXAMPLES = [
+      {
+        code: 'SRR12345678',
+        label: 'Example 1 • Report Sample',
+        snippet: '>SRR12345678 Panthera tigris WGS paired-end (2.4 GB)',
+        color: 'border-amber-500/50',
+        badge: 'EXACT REPORT DATA',
+        steps: [
+          { stage: '1. Input & Retrieval', did: 'Downloaded SRR12345678 (2.4 GB) via prefetch.exe & fasterq-dump.exe', got: '14,852,104 spots (29,704,208 paired reads)' },
+          { stage: '2. QC & Trimming', did: 'FastQC + Trimmomatic 0.39 (LEADING:3, SLIDINGWINDOW:4:15, MINLEN:50)', got: '13,954,201 pairs survived (93.95%)' },
+          { stage: '3. Align & SNP Calling', did: 'BWA-MEM (8 threads) + SAMtools sort + BCFtools mpileup', got: '12.1 GB sorted BAM • 142,850 variants (VCF)' },
+          { stage: '4. ROH & Inbreeding', did: 'PLINK v1.9 --homozyg (50-SNP window, ≥500 kb)', got: '342 ROH • 218.45 Mb • F_ROH = 0.089 (8.9%)' },
+          { stage: '5. CDV Target & Docking', did: 'SWISS-MODEL (7KMS.1.A) + CASTp/fpocket + AutoDock Vina', got: 'Ribavirin: −8.7 kcal/mol • 3 H-bonds (ASP529, ARG547, TYR526)' }
+        ]
+      },
+      {
+        code: 'TIGER_RAN_02',
+        label: 'Example 2 • Ranthambore Isolate',
+        snippet: '>TIGER_RAN_02 Isolated Reserve High-Inbreeding Scenario',
+        color: 'border-rose-500/50',
+        badge: 'CDV POSITIVE • HIGH RISK',
+        steps: [
+          { stage: '1. Input & Retrieval', did: 'Loaded simulated Ranthambore isolated reserve FASTQ pair', got: '15,210,400 input read pairs staged' },
+          { stage: '2. QC & Trimming', did: 'FastQC + Trimmomatic PE quality trimming', got: '92.80% pairs retained for mapping' },
+          { stage: '3. Align & SNP Calling', did: 'BWA-MEM + BCFtools variant detection vs P. tigris ref', got: '118,400 variants (lower heterozygosity)' },
+          { stage: '4. ROH & Inbreeding', did: 'PLINK v1.9 --homozyg inbreeding scan', got: '612 ROH • 540.20 Mb • F_ROH = 0.220 (HIGH)' },
+          { stage: '5. CDV Action & Drug Match', did: 'Evaluated conserved Pocket 1 (fpocket score 0.884)', got: 'Urgent genetic rescue + Ribavirin (−8.7 kcal/mol) priority' }
+        ]
+      },
+      {
+        code: 'TIGER_KP_03',
+        label: 'Example 3 • Kanha-Pench Corridor',
+        snippet: '>TIGER_KP_03 Connected Corridor Healthy Baseline',
+        color: 'border-emerald-500/50',
+        badge: 'CDV NEGATIVE • RESILIENT',
+        steps: [
+          { stage: '1. Input & Retrieval', did: 'Loaded simulated Kanha-Pench corridor FASTQ pair', got: '16,042,800 input read pairs staged' },
+          { stage: '2. QC & Trimming', did: 'FastQC + Trimmomatic PE quality trimming', got: '95.10% pairs retained for mapping' },
+          { stage: '3. Align & SNP Calling', did: 'BWA-MEM + BCFtools variant detection vs P. tigris ref', got: '186,250 variants (high genetic diversity)' },
+          { stage: '4. ROH & Inbreeding', did: 'PLINK v1.9 --homozyg inbreeding scan', got: '148 ROH • 88.30 Mb • F_ROH = 0.036 (LOW)' },
+          { stage: '5. CDV Status & Conservation', did: 'Preventive immune & CDV H Pocket 1 check', got: 'Resilient baseline • Prime genetic donor pool' }
+        ]
+      }
+    ];
+
+    function initCopyExamples() {
+      document.getElementById('copy-examples-grid').innerHTML = FLOW_EXAMPLES.map((ex, i) => `
+        <div class="bg-cardbg border ${ex.color} rounded-2xl p-4 space-y-2.5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-xs font-bold text-white">${ex.label}</span>
+              <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700">${ex.badge}</span>
+            </div>
+            <div class="mt-2 bg-slate-950 border border-slate-800 rounded-xl p-2.5 font-mono text-[11px] text-cyan-300 break-all">
+              ${ex.snippet}
+            </div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="copyAndFill('${ex.code}')" class="flex-1 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition">
+              Copy &amp; Load Query
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copyAndFill(code) {
+      const input = document.getElementById('genome-query-input');
+      input.value = code;
+      if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+      document.getElementById('query-feedback').innerHTML = `✅ Copied <strong class="text-amber-300">${code}</strong> into query box. Popping up flowchart...`;
+      generateFlowchart();
+    }
+
+    function generateFlowchart() {
+      const q = document.getElementById('genome-query-input').value.trim().toUpperCase();
+      const match = FLOW_EXAMPLES.find(ex => q.includes(ex.code) || ex.code.includes(q) && q.length >= 4);
+      const popup = document.getElementById('flowchart-popup');
+      const fb = document.getElementById('query-feedback');
+
+      if (!match) {
+        popup.classList.add('hidden');
+        fb.innerHTML = `<span class="text-rose-400">⚠ Query not recognized. Please copy one of the 3 examples: <code>SRR12345678</code>, <code>TIGER_RAN_02</code>, or <code>TIGER_KP_03</code>.</span>`;
+        return;
+      }
+
+      fb.innerHTML = `🎯 Matched <strong>${match.code}</strong> — displaying live execution flowchart (What We Did → What Result We Got).`;
+      popup.classList.remove('hidden');
+      popup.classList.remove('flow-pop');
+      void popup.offsetWidth; // restart pop-in animation
+      popup.classList.add('flow-pop');
+
+      popup.innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">Live Query Flowchart Pop-Up</span>
+            <h3 class="text-lg font-extrabold text-white">${match.label} (<span class="font-mono text-amber-300">${match.code}</span>)</h3>
+          </div>
+          <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">${match.badge}</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-stretch pt-1">
+          ${match.steps.map((s, idx) => `
+            <div class="relative flex flex-col justify-between bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+              <div>
+                <div class="text-[10px] font-mono font-bold text-amber-400 uppercase">${s.stage}</div>
+                <div class="mt-1.5 text-[11px] text-slate-300"><strong class="text-cyan-300 block text-[10px] uppercase">What We Did:</strong>${s.did}</div>
+              </div>
+              <div class="bg-slate-950 border border-emerald-500/40 rounded-lg p-2 text-[11px] text-emerald-300 font-mono">
+                <strong class="text-white block text-[9px] uppercase mb-0.5">Result Got:</strong>${s.got}
+              </div>
+              ${idx < match.steps.length - 1 ? `<div class="hidden md:flex absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-xs items-center justify-center shadow">→</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.addEventListener('resize', drawRohChart);
+    window.addEventListener('DOMContentLoaded', () => {
+      drawRohChart();
+      selectCompound('ribavirin');
+      initTigers();
+      initCopyExamples();
+    });
+  </script>
+</body>
+</html>
